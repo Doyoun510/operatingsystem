@@ -27,9 +27,9 @@ main(int argc, char *argv[])
   17:	7f 17                	jg     30 <main+0x30>
     printf(2, "Usage: mkdir files...\n");
   19:	83 ec 08             	sub    $0x8,%esp
-  1c:	68 12 08 00 00       	push   $0x812
+  1c:	68 22 08 00 00       	push   $0x822
   21:	6a 02                	push   $0x2
-  23:	e8 33 04 00 00       	call   45b <printf>
+  23:	e8 43 04 00 00       	call   46b <printf>
   28:	83 c4 10             	add    $0x10,%esp
     exit();
   2b:	e8 b7 02 00 00       	call   2e7 <exit>
@@ -58,9 +58,9 @@ main(int argc, char *argv[])
   69:	8b 00                	mov    (%eax),%eax
   6b:	83 ec 04             	sub    $0x4,%esp
   6e:	50                   	push   %eax
-  6f:	68 29 08 00 00       	push   $0x829
+  6f:	68 39 08 00 00       	push   $0x839
   74:	6a 02                	push   $0x2
-  76:	e8 e0 03 00 00       	call   45b <printf>
+  76:	e8 f0 03 00 00       	call   46b <printf>
   7b:	83 c4 10             	add    $0x10,%esp
       break;
   7e:	eb 0b                	jmp    8b <main+0x8b>
@@ -579,562 +579,574 @@ SYSCALL(uptime)
  384:	cd 40                	int    $0x40
  386:	c3                   	ret
 
-00000387 <putc>:
+00000387 <exit2>:
+SYSCALL(exit2)
+ 387:	b8 16 00 00 00       	mov    $0x16,%eax
+ 38c:	cd 40                	int    $0x40
+ 38e:	c3                   	ret
+
+0000038f <wait2>:
+SYSCALL(wait2)
+ 38f:	b8 17 00 00 00       	mov    $0x17,%eax
+ 394:	cd 40                	int    $0x40
+ 396:	c3                   	ret
+
+00000397 <putc>:
 #include "stat.h"
 #include "user.h"
 
 static void
 putc(int fd, char c)
 {
- 387:	55                   	push   %ebp
- 388:	89 e5                	mov    %esp,%ebp
- 38a:	83 ec 18             	sub    $0x18,%esp
- 38d:	8b 45 0c             	mov    0xc(%ebp),%eax
- 390:	88 45 f4             	mov    %al,-0xc(%ebp)
+ 397:	55                   	push   %ebp
+ 398:	89 e5                	mov    %esp,%ebp
+ 39a:	83 ec 18             	sub    $0x18,%esp
+ 39d:	8b 45 0c             	mov    0xc(%ebp),%eax
+ 3a0:	88 45 f4             	mov    %al,-0xc(%ebp)
   write(fd, &c, 1);
- 393:	83 ec 04             	sub    $0x4,%esp
- 396:	6a 01                	push   $0x1
- 398:	8d 45 f4             	lea    -0xc(%ebp),%eax
- 39b:	50                   	push   %eax
- 39c:	ff 75 08             	push   0x8(%ebp)
- 39f:	e8 63 ff ff ff       	call   307 <write>
- 3a4:	83 c4 10             	add    $0x10,%esp
+ 3a3:	83 ec 04             	sub    $0x4,%esp
+ 3a6:	6a 01                	push   $0x1
+ 3a8:	8d 45 f4             	lea    -0xc(%ebp),%eax
+ 3ab:	50                   	push   %eax
+ 3ac:	ff 75 08             	push   0x8(%ebp)
+ 3af:	e8 53 ff ff ff       	call   307 <write>
+ 3b4:	83 c4 10             	add    $0x10,%esp
 }
- 3a7:	90                   	nop
- 3a8:	c9                   	leave
- 3a9:	c3                   	ret
+ 3b7:	90                   	nop
+ 3b8:	c9                   	leave
+ 3b9:	c3                   	ret
 
-000003aa <printint>:
+000003ba <printint>:
 
 static void
 printint(int fd, int xx, int base, int sgn)
 {
- 3aa:	55                   	push   %ebp
- 3ab:	89 e5                	mov    %esp,%ebp
- 3ad:	83 ec 28             	sub    $0x28,%esp
+ 3ba:	55                   	push   %ebp
+ 3bb:	89 e5                	mov    %esp,%ebp
+ 3bd:	83 ec 28             	sub    $0x28,%esp
   static char digits[] = "0123456789ABCDEF";
   char buf[16];
   int i, neg;
   uint x;
 
   neg = 0;
- 3b0:	c7 45 f0 00 00 00 00 	movl   $0x0,-0x10(%ebp)
+ 3c0:	c7 45 f0 00 00 00 00 	movl   $0x0,-0x10(%ebp)
   if(sgn && xx < 0){
- 3b7:	83 7d 14 00          	cmpl   $0x0,0x14(%ebp)
- 3bb:	74 17                	je     3d4 <printint+0x2a>
- 3bd:	83 7d 0c 00          	cmpl   $0x0,0xc(%ebp)
- 3c1:	79 11                	jns    3d4 <printint+0x2a>
+ 3c7:	83 7d 14 00          	cmpl   $0x0,0x14(%ebp)
+ 3cb:	74 17                	je     3e4 <printint+0x2a>
+ 3cd:	83 7d 0c 00          	cmpl   $0x0,0xc(%ebp)
+ 3d1:	79 11                	jns    3e4 <printint+0x2a>
     neg = 1;
- 3c3:	c7 45 f0 01 00 00 00 	movl   $0x1,-0x10(%ebp)
+ 3d3:	c7 45 f0 01 00 00 00 	movl   $0x1,-0x10(%ebp)
     x = -xx;
- 3ca:	8b 45 0c             	mov    0xc(%ebp),%eax
- 3cd:	f7 d8                	neg    %eax
- 3cf:	89 45 ec             	mov    %eax,-0x14(%ebp)
- 3d2:	eb 06                	jmp    3da <printint+0x30>
+ 3da:	8b 45 0c             	mov    0xc(%ebp),%eax
+ 3dd:	f7 d8                	neg    %eax
+ 3df:	89 45 ec             	mov    %eax,-0x14(%ebp)
+ 3e2:	eb 06                	jmp    3ea <printint+0x30>
   } else {
     x = xx;
- 3d4:	8b 45 0c             	mov    0xc(%ebp),%eax
- 3d7:	89 45 ec             	mov    %eax,-0x14(%ebp)
+ 3e4:	8b 45 0c             	mov    0xc(%ebp),%eax
+ 3e7:	89 45 ec             	mov    %eax,-0x14(%ebp)
   }
 
   i = 0;
- 3da:	c7 45 f4 00 00 00 00 	movl   $0x0,-0xc(%ebp)
+ 3ea:	c7 45 f4 00 00 00 00 	movl   $0x0,-0xc(%ebp)
   do{
     buf[i++] = digits[x % base];
- 3e1:	8b 4d 10             	mov    0x10(%ebp),%ecx
- 3e4:	8b 45 ec             	mov    -0x14(%ebp),%eax
- 3e7:	ba 00 00 00 00       	mov    $0x0,%edx
- 3ec:	f7 f1                	div    %ecx
- 3ee:	89 d1                	mov    %edx,%ecx
- 3f0:	8b 45 f4             	mov    -0xc(%ebp),%eax
- 3f3:	8d 50 01             	lea    0x1(%eax),%edx
- 3f6:	89 55 f4             	mov    %edx,-0xc(%ebp)
- 3f9:	0f b6 91 94 0a 00 00 	movzbl 0xa94(%ecx),%edx
- 400:	88 54 05 dc          	mov    %dl,-0x24(%ebp,%eax,1)
+ 3f1:	8b 4d 10             	mov    0x10(%ebp),%ecx
+ 3f4:	8b 45 ec             	mov    -0x14(%ebp),%eax
+ 3f7:	ba 00 00 00 00       	mov    $0x0,%edx
+ 3fc:	f7 f1                	div    %ecx
+ 3fe:	89 d1                	mov    %edx,%ecx
+ 400:	8b 45 f4             	mov    -0xc(%ebp),%eax
+ 403:	8d 50 01             	lea    0x1(%eax),%edx
+ 406:	89 55 f4             	mov    %edx,-0xc(%ebp)
+ 409:	0f b6 91 a4 0a 00 00 	movzbl 0xaa4(%ecx),%edx
+ 410:	88 54 05 dc          	mov    %dl,-0x24(%ebp,%eax,1)
   }while((x /= base) != 0);
- 404:	8b 4d 10             	mov    0x10(%ebp),%ecx
- 407:	8b 45 ec             	mov    -0x14(%ebp),%eax
- 40a:	ba 00 00 00 00       	mov    $0x0,%edx
- 40f:	f7 f1                	div    %ecx
- 411:	89 45 ec             	mov    %eax,-0x14(%ebp)
- 414:	83 7d ec 00          	cmpl   $0x0,-0x14(%ebp)
- 418:	75 c7                	jne    3e1 <printint+0x37>
+ 414:	8b 4d 10             	mov    0x10(%ebp),%ecx
+ 417:	8b 45 ec             	mov    -0x14(%ebp),%eax
+ 41a:	ba 00 00 00 00       	mov    $0x0,%edx
+ 41f:	f7 f1                	div    %ecx
+ 421:	89 45 ec             	mov    %eax,-0x14(%ebp)
+ 424:	83 7d ec 00          	cmpl   $0x0,-0x14(%ebp)
+ 428:	75 c7                	jne    3f1 <printint+0x37>
   if(neg)
- 41a:	83 7d f0 00          	cmpl   $0x0,-0x10(%ebp)
- 41e:	74 2d                	je     44d <printint+0xa3>
+ 42a:	83 7d f0 00          	cmpl   $0x0,-0x10(%ebp)
+ 42e:	74 2d                	je     45d <printint+0xa3>
     buf[i++] = '-';
- 420:	8b 45 f4             	mov    -0xc(%ebp),%eax
- 423:	8d 50 01             	lea    0x1(%eax),%edx
- 426:	89 55 f4             	mov    %edx,-0xc(%ebp)
- 429:	c6 44 05 dc 2d       	movb   $0x2d,-0x24(%ebp,%eax,1)
+ 430:	8b 45 f4             	mov    -0xc(%ebp),%eax
+ 433:	8d 50 01             	lea    0x1(%eax),%edx
+ 436:	89 55 f4             	mov    %edx,-0xc(%ebp)
+ 439:	c6 44 05 dc 2d       	movb   $0x2d,-0x24(%ebp,%eax,1)
 
   while(--i >= 0)
- 42e:	eb 1d                	jmp    44d <printint+0xa3>
+ 43e:	eb 1d                	jmp    45d <printint+0xa3>
     putc(fd, buf[i]);
- 430:	8d 55 dc             	lea    -0x24(%ebp),%edx
- 433:	8b 45 f4             	mov    -0xc(%ebp),%eax
- 436:	01 d0                	add    %edx,%eax
- 438:	0f b6 00             	movzbl (%eax),%eax
- 43b:	0f be c0             	movsbl %al,%eax
- 43e:	83 ec 08             	sub    $0x8,%esp
- 441:	50                   	push   %eax
- 442:	ff 75 08             	push   0x8(%ebp)
- 445:	e8 3d ff ff ff       	call   387 <putc>
- 44a:	83 c4 10             	add    $0x10,%esp
+ 440:	8d 55 dc             	lea    -0x24(%ebp),%edx
+ 443:	8b 45 f4             	mov    -0xc(%ebp),%eax
+ 446:	01 d0                	add    %edx,%eax
+ 448:	0f b6 00             	movzbl (%eax),%eax
+ 44b:	0f be c0             	movsbl %al,%eax
+ 44e:	83 ec 08             	sub    $0x8,%esp
+ 451:	50                   	push   %eax
+ 452:	ff 75 08             	push   0x8(%ebp)
+ 455:	e8 3d ff ff ff       	call   397 <putc>
+ 45a:	83 c4 10             	add    $0x10,%esp
   while(--i >= 0)
- 44d:	83 6d f4 01          	subl   $0x1,-0xc(%ebp)
- 451:	83 7d f4 00          	cmpl   $0x0,-0xc(%ebp)
- 455:	79 d9                	jns    430 <printint+0x86>
+ 45d:	83 6d f4 01          	subl   $0x1,-0xc(%ebp)
+ 461:	83 7d f4 00          	cmpl   $0x0,-0xc(%ebp)
+ 465:	79 d9                	jns    440 <printint+0x86>
 }
- 457:	90                   	nop
- 458:	90                   	nop
- 459:	c9                   	leave
- 45a:	c3                   	ret
+ 467:	90                   	nop
+ 468:	90                   	nop
+ 469:	c9                   	leave
+ 46a:	c3                   	ret
 
-0000045b <printf>:
+0000046b <printf>:
 
 // Print to the given fd. Only understands %d, %x, %p, %s.
 void
 printf(int fd, char *fmt, ...)
 {
- 45b:	55                   	push   %ebp
- 45c:	89 e5                	mov    %esp,%ebp
- 45e:	83 ec 28             	sub    $0x28,%esp
+ 46b:	55                   	push   %ebp
+ 46c:	89 e5                	mov    %esp,%ebp
+ 46e:	83 ec 28             	sub    $0x28,%esp
   char *s;
   int c, i, state;
   uint *ap;
 
   state = 0;
- 461:	c7 45 ec 00 00 00 00 	movl   $0x0,-0x14(%ebp)
+ 471:	c7 45 ec 00 00 00 00 	movl   $0x0,-0x14(%ebp)
   ap = (uint*)(void*)&fmt + 1;
- 468:	8d 45 0c             	lea    0xc(%ebp),%eax
- 46b:	83 c0 04             	add    $0x4,%eax
- 46e:	89 45 e8             	mov    %eax,-0x18(%ebp)
+ 478:	8d 45 0c             	lea    0xc(%ebp),%eax
+ 47b:	83 c0 04             	add    $0x4,%eax
+ 47e:	89 45 e8             	mov    %eax,-0x18(%ebp)
   for(i = 0; fmt[i]; i++){
- 471:	c7 45 f0 00 00 00 00 	movl   $0x0,-0x10(%ebp)
- 478:	e9 59 01 00 00       	jmp    5d6 <printf+0x17b>
+ 481:	c7 45 f0 00 00 00 00 	movl   $0x0,-0x10(%ebp)
+ 488:	e9 59 01 00 00       	jmp    5e6 <printf+0x17b>
     c = fmt[i] & 0xff;
- 47d:	8b 55 0c             	mov    0xc(%ebp),%edx
- 480:	8b 45 f0             	mov    -0x10(%ebp),%eax
- 483:	01 d0                	add    %edx,%eax
- 485:	0f b6 00             	movzbl (%eax),%eax
- 488:	0f be c0             	movsbl %al,%eax
- 48b:	25 ff 00 00 00       	and    $0xff,%eax
- 490:	89 45 e4             	mov    %eax,-0x1c(%ebp)
+ 48d:	8b 55 0c             	mov    0xc(%ebp),%edx
+ 490:	8b 45 f0             	mov    -0x10(%ebp),%eax
+ 493:	01 d0                	add    %edx,%eax
+ 495:	0f b6 00             	movzbl (%eax),%eax
+ 498:	0f be c0             	movsbl %al,%eax
+ 49b:	25 ff 00 00 00       	and    $0xff,%eax
+ 4a0:	89 45 e4             	mov    %eax,-0x1c(%ebp)
     if(state == 0){
- 493:	83 7d ec 00          	cmpl   $0x0,-0x14(%ebp)
- 497:	75 2c                	jne    4c5 <printf+0x6a>
+ 4a3:	83 7d ec 00          	cmpl   $0x0,-0x14(%ebp)
+ 4a7:	75 2c                	jne    4d5 <printf+0x6a>
       if(c == '%'){
- 499:	83 7d e4 25          	cmpl   $0x25,-0x1c(%ebp)
- 49d:	75 0c                	jne    4ab <printf+0x50>
+ 4a9:	83 7d e4 25          	cmpl   $0x25,-0x1c(%ebp)
+ 4ad:	75 0c                	jne    4bb <printf+0x50>
         state = '%';
- 49f:	c7 45 ec 25 00 00 00 	movl   $0x25,-0x14(%ebp)
- 4a6:	e9 27 01 00 00       	jmp    5d2 <printf+0x177>
+ 4af:	c7 45 ec 25 00 00 00 	movl   $0x25,-0x14(%ebp)
+ 4b6:	e9 27 01 00 00       	jmp    5e2 <printf+0x177>
       } else {
         putc(fd, c);
- 4ab:	8b 45 e4             	mov    -0x1c(%ebp),%eax
- 4ae:	0f be c0             	movsbl %al,%eax
- 4b1:	83 ec 08             	sub    $0x8,%esp
- 4b4:	50                   	push   %eax
- 4b5:	ff 75 08             	push   0x8(%ebp)
- 4b8:	e8 ca fe ff ff       	call   387 <putc>
- 4bd:	83 c4 10             	add    $0x10,%esp
- 4c0:	e9 0d 01 00 00       	jmp    5d2 <printf+0x177>
+ 4bb:	8b 45 e4             	mov    -0x1c(%ebp),%eax
+ 4be:	0f be c0             	movsbl %al,%eax
+ 4c1:	83 ec 08             	sub    $0x8,%esp
+ 4c4:	50                   	push   %eax
+ 4c5:	ff 75 08             	push   0x8(%ebp)
+ 4c8:	e8 ca fe ff ff       	call   397 <putc>
+ 4cd:	83 c4 10             	add    $0x10,%esp
+ 4d0:	e9 0d 01 00 00       	jmp    5e2 <printf+0x177>
       }
     } else if(state == '%'){
- 4c5:	83 7d ec 25          	cmpl   $0x25,-0x14(%ebp)
- 4c9:	0f 85 03 01 00 00    	jne    5d2 <printf+0x177>
+ 4d5:	83 7d ec 25          	cmpl   $0x25,-0x14(%ebp)
+ 4d9:	0f 85 03 01 00 00    	jne    5e2 <printf+0x177>
       if(c == 'd'){
- 4cf:	83 7d e4 64          	cmpl   $0x64,-0x1c(%ebp)
- 4d3:	75 1e                	jne    4f3 <printf+0x98>
+ 4df:	83 7d e4 64          	cmpl   $0x64,-0x1c(%ebp)
+ 4e3:	75 1e                	jne    503 <printf+0x98>
         printint(fd, *ap, 10, 1);
- 4d5:	8b 45 e8             	mov    -0x18(%ebp),%eax
- 4d8:	8b 00                	mov    (%eax),%eax
- 4da:	6a 01                	push   $0x1
- 4dc:	6a 0a                	push   $0xa
- 4de:	50                   	push   %eax
- 4df:	ff 75 08             	push   0x8(%ebp)
- 4e2:	e8 c3 fe ff ff       	call   3aa <printint>
- 4e7:	83 c4 10             	add    $0x10,%esp
+ 4e5:	8b 45 e8             	mov    -0x18(%ebp),%eax
+ 4e8:	8b 00                	mov    (%eax),%eax
+ 4ea:	6a 01                	push   $0x1
+ 4ec:	6a 0a                	push   $0xa
+ 4ee:	50                   	push   %eax
+ 4ef:	ff 75 08             	push   0x8(%ebp)
+ 4f2:	e8 c3 fe ff ff       	call   3ba <printint>
+ 4f7:	83 c4 10             	add    $0x10,%esp
         ap++;
- 4ea:	83 45 e8 04          	addl   $0x4,-0x18(%ebp)
- 4ee:	e9 d8 00 00 00       	jmp    5cb <printf+0x170>
+ 4fa:	83 45 e8 04          	addl   $0x4,-0x18(%ebp)
+ 4fe:	e9 d8 00 00 00       	jmp    5db <printf+0x170>
       } else if(c == 'x' || c == 'p'){
- 4f3:	83 7d e4 78          	cmpl   $0x78,-0x1c(%ebp)
- 4f7:	74 06                	je     4ff <printf+0xa4>
- 4f9:	83 7d e4 70          	cmpl   $0x70,-0x1c(%ebp)
- 4fd:	75 1e                	jne    51d <printf+0xc2>
+ 503:	83 7d e4 78          	cmpl   $0x78,-0x1c(%ebp)
+ 507:	74 06                	je     50f <printf+0xa4>
+ 509:	83 7d e4 70          	cmpl   $0x70,-0x1c(%ebp)
+ 50d:	75 1e                	jne    52d <printf+0xc2>
         printint(fd, *ap, 16, 0);
- 4ff:	8b 45 e8             	mov    -0x18(%ebp),%eax
- 502:	8b 00                	mov    (%eax),%eax
- 504:	6a 00                	push   $0x0
- 506:	6a 10                	push   $0x10
- 508:	50                   	push   %eax
- 509:	ff 75 08             	push   0x8(%ebp)
- 50c:	e8 99 fe ff ff       	call   3aa <printint>
- 511:	83 c4 10             	add    $0x10,%esp
+ 50f:	8b 45 e8             	mov    -0x18(%ebp),%eax
+ 512:	8b 00                	mov    (%eax),%eax
+ 514:	6a 00                	push   $0x0
+ 516:	6a 10                	push   $0x10
+ 518:	50                   	push   %eax
+ 519:	ff 75 08             	push   0x8(%ebp)
+ 51c:	e8 99 fe ff ff       	call   3ba <printint>
+ 521:	83 c4 10             	add    $0x10,%esp
         ap++;
- 514:	83 45 e8 04          	addl   $0x4,-0x18(%ebp)
- 518:	e9 ae 00 00 00       	jmp    5cb <printf+0x170>
+ 524:	83 45 e8 04          	addl   $0x4,-0x18(%ebp)
+ 528:	e9 ae 00 00 00       	jmp    5db <printf+0x170>
       } else if(c == 's'){
- 51d:	83 7d e4 73          	cmpl   $0x73,-0x1c(%ebp)
- 521:	75 43                	jne    566 <printf+0x10b>
+ 52d:	83 7d e4 73          	cmpl   $0x73,-0x1c(%ebp)
+ 531:	75 43                	jne    576 <printf+0x10b>
         s = (char*)*ap;
- 523:	8b 45 e8             	mov    -0x18(%ebp),%eax
- 526:	8b 00                	mov    (%eax),%eax
- 528:	89 45 f4             	mov    %eax,-0xc(%ebp)
+ 533:	8b 45 e8             	mov    -0x18(%ebp),%eax
+ 536:	8b 00                	mov    (%eax),%eax
+ 538:	89 45 f4             	mov    %eax,-0xc(%ebp)
         ap++;
- 52b:	83 45 e8 04          	addl   $0x4,-0x18(%ebp)
+ 53b:	83 45 e8 04          	addl   $0x4,-0x18(%ebp)
         if(s == 0)
- 52f:	83 7d f4 00          	cmpl   $0x0,-0xc(%ebp)
- 533:	75 25                	jne    55a <printf+0xff>
+ 53f:	83 7d f4 00          	cmpl   $0x0,-0xc(%ebp)
+ 543:	75 25                	jne    56a <printf+0xff>
           s = "(null)";
- 535:	c7 45 f4 45 08 00 00 	movl   $0x845,-0xc(%ebp)
+ 545:	c7 45 f4 55 08 00 00 	movl   $0x855,-0xc(%ebp)
         while(*s != 0){
- 53c:	eb 1c                	jmp    55a <printf+0xff>
+ 54c:	eb 1c                	jmp    56a <printf+0xff>
           putc(fd, *s);
- 53e:	8b 45 f4             	mov    -0xc(%ebp),%eax
- 541:	0f b6 00             	movzbl (%eax),%eax
- 544:	0f be c0             	movsbl %al,%eax
- 547:	83 ec 08             	sub    $0x8,%esp
- 54a:	50                   	push   %eax
- 54b:	ff 75 08             	push   0x8(%ebp)
- 54e:	e8 34 fe ff ff       	call   387 <putc>
- 553:	83 c4 10             	add    $0x10,%esp
+ 54e:	8b 45 f4             	mov    -0xc(%ebp),%eax
+ 551:	0f b6 00             	movzbl (%eax),%eax
+ 554:	0f be c0             	movsbl %al,%eax
+ 557:	83 ec 08             	sub    $0x8,%esp
+ 55a:	50                   	push   %eax
+ 55b:	ff 75 08             	push   0x8(%ebp)
+ 55e:	e8 34 fe ff ff       	call   397 <putc>
+ 563:	83 c4 10             	add    $0x10,%esp
           s++;
- 556:	83 45 f4 01          	addl   $0x1,-0xc(%ebp)
+ 566:	83 45 f4 01          	addl   $0x1,-0xc(%ebp)
         while(*s != 0){
- 55a:	8b 45 f4             	mov    -0xc(%ebp),%eax
- 55d:	0f b6 00             	movzbl (%eax),%eax
- 560:	84 c0                	test   %al,%al
- 562:	75 da                	jne    53e <printf+0xe3>
- 564:	eb 65                	jmp    5cb <printf+0x170>
+ 56a:	8b 45 f4             	mov    -0xc(%ebp),%eax
+ 56d:	0f b6 00             	movzbl (%eax),%eax
+ 570:	84 c0                	test   %al,%al
+ 572:	75 da                	jne    54e <printf+0xe3>
+ 574:	eb 65                	jmp    5db <printf+0x170>
         }
       } else if(c == 'c'){
- 566:	83 7d e4 63          	cmpl   $0x63,-0x1c(%ebp)
- 56a:	75 1d                	jne    589 <printf+0x12e>
+ 576:	83 7d e4 63          	cmpl   $0x63,-0x1c(%ebp)
+ 57a:	75 1d                	jne    599 <printf+0x12e>
         putc(fd, *ap);
- 56c:	8b 45 e8             	mov    -0x18(%ebp),%eax
- 56f:	8b 00                	mov    (%eax),%eax
- 571:	0f be c0             	movsbl %al,%eax
- 574:	83 ec 08             	sub    $0x8,%esp
- 577:	50                   	push   %eax
- 578:	ff 75 08             	push   0x8(%ebp)
- 57b:	e8 07 fe ff ff       	call   387 <putc>
- 580:	83 c4 10             	add    $0x10,%esp
+ 57c:	8b 45 e8             	mov    -0x18(%ebp),%eax
+ 57f:	8b 00                	mov    (%eax),%eax
+ 581:	0f be c0             	movsbl %al,%eax
+ 584:	83 ec 08             	sub    $0x8,%esp
+ 587:	50                   	push   %eax
+ 588:	ff 75 08             	push   0x8(%ebp)
+ 58b:	e8 07 fe ff ff       	call   397 <putc>
+ 590:	83 c4 10             	add    $0x10,%esp
         ap++;
- 583:	83 45 e8 04          	addl   $0x4,-0x18(%ebp)
- 587:	eb 42                	jmp    5cb <printf+0x170>
+ 593:	83 45 e8 04          	addl   $0x4,-0x18(%ebp)
+ 597:	eb 42                	jmp    5db <printf+0x170>
       } else if(c == '%'){
- 589:	83 7d e4 25          	cmpl   $0x25,-0x1c(%ebp)
- 58d:	75 17                	jne    5a6 <printf+0x14b>
+ 599:	83 7d e4 25          	cmpl   $0x25,-0x1c(%ebp)
+ 59d:	75 17                	jne    5b6 <printf+0x14b>
         putc(fd, c);
- 58f:	8b 45 e4             	mov    -0x1c(%ebp),%eax
- 592:	0f be c0             	movsbl %al,%eax
- 595:	83 ec 08             	sub    $0x8,%esp
- 598:	50                   	push   %eax
- 599:	ff 75 08             	push   0x8(%ebp)
- 59c:	e8 e6 fd ff ff       	call   387 <putc>
- 5a1:	83 c4 10             	add    $0x10,%esp
- 5a4:	eb 25                	jmp    5cb <printf+0x170>
+ 59f:	8b 45 e4             	mov    -0x1c(%ebp),%eax
+ 5a2:	0f be c0             	movsbl %al,%eax
+ 5a5:	83 ec 08             	sub    $0x8,%esp
+ 5a8:	50                   	push   %eax
+ 5a9:	ff 75 08             	push   0x8(%ebp)
+ 5ac:	e8 e6 fd ff ff       	call   397 <putc>
+ 5b1:	83 c4 10             	add    $0x10,%esp
+ 5b4:	eb 25                	jmp    5db <printf+0x170>
       } else {
         // Unknown % sequence.  Print it to draw attention.
         putc(fd, '%');
- 5a6:	83 ec 08             	sub    $0x8,%esp
- 5a9:	6a 25                	push   $0x25
- 5ab:	ff 75 08             	push   0x8(%ebp)
- 5ae:	e8 d4 fd ff ff       	call   387 <putc>
- 5b3:	83 c4 10             	add    $0x10,%esp
+ 5b6:	83 ec 08             	sub    $0x8,%esp
+ 5b9:	6a 25                	push   $0x25
+ 5bb:	ff 75 08             	push   0x8(%ebp)
+ 5be:	e8 d4 fd ff ff       	call   397 <putc>
+ 5c3:	83 c4 10             	add    $0x10,%esp
         putc(fd, c);
- 5b6:	8b 45 e4             	mov    -0x1c(%ebp),%eax
- 5b9:	0f be c0             	movsbl %al,%eax
- 5bc:	83 ec 08             	sub    $0x8,%esp
- 5bf:	50                   	push   %eax
- 5c0:	ff 75 08             	push   0x8(%ebp)
- 5c3:	e8 bf fd ff ff       	call   387 <putc>
- 5c8:	83 c4 10             	add    $0x10,%esp
+ 5c6:	8b 45 e4             	mov    -0x1c(%ebp),%eax
+ 5c9:	0f be c0             	movsbl %al,%eax
+ 5cc:	83 ec 08             	sub    $0x8,%esp
+ 5cf:	50                   	push   %eax
+ 5d0:	ff 75 08             	push   0x8(%ebp)
+ 5d3:	e8 bf fd ff ff       	call   397 <putc>
+ 5d8:	83 c4 10             	add    $0x10,%esp
       }
       state = 0;
- 5cb:	c7 45 ec 00 00 00 00 	movl   $0x0,-0x14(%ebp)
+ 5db:	c7 45 ec 00 00 00 00 	movl   $0x0,-0x14(%ebp)
   for(i = 0; fmt[i]; i++){
- 5d2:	83 45 f0 01          	addl   $0x1,-0x10(%ebp)
- 5d6:	8b 55 0c             	mov    0xc(%ebp),%edx
- 5d9:	8b 45 f0             	mov    -0x10(%ebp),%eax
- 5dc:	01 d0                	add    %edx,%eax
- 5de:	0f b6 00             	movzbl (%eax),%eax
- 5e1:	84 c0                	test   %al,%al
- 5e3:	0f 85 94 fe ff ff    	jne    47d <printf+0x22>
+ 5e2:	83 45 f0 01          	addl   $0x1,-0x10(%ebp)
+ 5e6:	8b 55 0c             	mov    0xc(%ebp),%edx
+ 5e9:	8b 45 f0             	mov    -0x10(%ebp),%eax
+ 5ec:	01 d0                	add    %edx,%eax
+ 5ee:	0f b6 00             	movzbl (%eax),%eax
+ 5f1:	84 c0                	test   %al,%al
+ 5f3:	0f 85 94 fe ff ff    	jne    48d <printf+0x22>
     }
   }
 }
- 5e9:	90                   	nop
- 5ea:	90                   	nop
- 5eb:	c9                   	leave
- 5ec:	c3                   	ret
+ 5f9:	90                   	nop
+ 5fa:	90                   	nop
+ 5fb:	c9                   	leave
+ 5fc:	c3                   	ret
 
-000005ed <free>:
+000005fd <free>:
 static Header base;
 static Header *freep;
 
 void
 free(void *ap)
 {
- 5ed:	55                   	push   %ebp
- 5ee:	89 e5                	mov    %esp,%ebp
- 5f0:	83 ec 10             	sub    $0x10,%esp
+ 5fd:	55                   	push   %ebp
+ 5fe:	89 e5                	mov    %esp,%ebp
+ 600:	83 ec 10             	sub    $0x10,%esp
   Header *bp, *p;
 
   bp = (Header*)ap - 1;
- 5f3:	8b 45 08             	mov    0x8(%ebp),%eax
- 5f6:	83 e8 08             	sub    $0x8,%eax
- 5f9:	89 45 f8             	mov    %eax,-0x8(%ebp)
+ 603:	8b 45 08             	mov    0x8(%ebp),%eax
+ 606:	83 e8 08             	sub    $0x8,%eax
+ 609:	89 45 f8             	mov    %eax,-0x8(%ebp)
   for(p = freep; !(bp > p && bp < p->s.ptr); p = p->s.ptr)
- 5fc:	a1 b0 0a 00 00       	mov    0xab0,%eax
- 601:	89 45 fc             	mov    %eax,-0x4(%ebp)
- 604:	eb 24                	jmp    62a <free+0x3d>
+ 60c:	a1 c0 0a 00 00       	mov    0xac0,%eax
+ 611:	89 45 fc             	mov    %eax,-0x4(%ebp)
+ 614:	eb 24                	jmp    63a <free+0x3d>
     if(p >= p->s.ptr && (bp > p || bp < p->s.ptr))
- 606:	8b 45 fc             	mov    -0x4(%ebp),%eax
- 609:	8b 00                	mov    (%eax),%eax
- 60b:	39 45 fc             	cmp    %eax,-0x4(%ebp)
- 60e:	72 12                	jb     622 <free+0x35>
- 610:	8b 45 f8             	mov    -0x8(%ebp),%eax
- 613:	39 45 fc             	cmp    %eax,-0x4(%ebp)
- 616:	72 24                	jb     63c <free+0x4f>
- 618:	8b 45 fc             	mov    -0x4(%ebp),%eax
- 61b:	8b 00                	mov    (%eax),%eax
- 61d:	39 45 f8             	cmp    %eax,-0x8(%ebp)
- 620:	72 1a                	jb     63c <free+0x4f>
+ 616:	8b 45 fc             	mov    -0x4(%ebp),%eax
+ 619:	8b 00                	mov    (%eax),%eax
+ 61b:	39 45 fc             	cmp    %eax,-0x4(%ebp)
+ 61e:	72 12                	jb     632 <free+0x35>
+ 620:	8b 45 f8             	mov    -0x8(%ebp),%eax
+ 623:	39 45 fc             	cmp    %eax,-0x4(%ebp)
+ 626:	72 24                	jb     64c <free+0x4f>
+ 628:	8b 45 fc             	mov    -0x4(%ebp),%eax
+ 62b:	8b 00                	mov    (%eax),%eax
+ 62d:	39 45 f8             	cmp    %eax,-0x8(%ebp)
+ 630:	72 1a                	jb     64c <free+0x4f>
   for(p = freep; !(bp > p && bp < p->s.ptr); p = p->s.ptr)
- 622:	8b 45 fc             	mov    -0x4(%ebp),%eax
- 625:	8b 00                	mov    (%eax),%eax
- 627:	89 45 fc             	mov    %eax,-0x4(%ebp)
- 62a:	8b 45 f8             	mov    -0x8(%ebp),%eax
- 62d:	39 45 fc             	cmp    %eax,-0x4(%ebp)
- 630:	73 d4                	jae    606 <free+0x19>
  632:	8b 45 fc             	mov    -0x4(%ebp),%eax
  635:	8b 00                	mov    (%eax),%eax
- 637:	39 45 f8             	cmp    %eax,-0x8(%ebp)
- 63a:	73 ca                	jae    606 <free+0x19>
+ 637:	89 45 fc             	mov    %eax,-0x4(%ebp)
+ 63a:	8b 45 f8             	mov    -0x8(%ebp),%eax
+ 63d:	39 45 fc             	cmp    %eax,-0x4(%ebp)
+ 640:	73 d4                	jae    616 <free+0x19>
+ 642:	8b 45 fc             	mov    -0x4(%ebp),%eax
+ 645:	8b 00                	mov    (%eax),%eax
+ 647:	39 45 f8             	cmp    %eax,-0x8(%ebp)
+ 64a:	73 ca                	jae    616 <free+0x19>
       break;
   if(bp + bp->s.size == p->s.ptr){
- 63c:	8b 45 f8             	mov    -0x8(%ebp),%eax
- 63f:	8b 40 04             	mov    0x4(%eax),%eax
- 642:	8d 14 c5 00 00 00 00 	lea    0x0(,%eax,8),%edx
- 649:	8b 45 f8             	mov    -0x8(%ebp),%eax
- 64c:	01 c2                	add    %eax,%edx
- 64e:	8b 45 fc             	mov    -0x4(%ebp),%eax
- 651:	8b 00                	mov    (%eax),%eax
- 653:	39 c2                	cmp    %eax,%edx
- 655:	75 24                	jne    67b <free+0x8e>
+ 64c:	8b 45 f8             	mov    -0x8(%ebp),%eax
+ 64f:	8b 40 04             	mov    0x4(%eax),%eax
+ 652:	8d 14 c5 00 00 00 00 	lea    0x0(,%eax,8),%edx
+ 659:	8b 45 f8             	mov    -0x8(%ebp),%eax
+ 65c:	01 c2                	add    %eax,%edx
+ 65e:	8b 45 fc             	mov    -0x4(%ebp),%eax
+ 661:	8b 00                	mov    (%eax),%eax
+ 663:	39 c2                	cmp    %eax,%edx
+ 665:	75 24                	jne    68b <free+0x8e>
     bp->s.size += p->s.ptr->s.size;
- 657:	8b 45 f8             	mov    -0x8(%ebp),%eax
- 65a:	8b 50 04             	mov    0x4(%eax),%edx
- 65d:	8b 45 fc             	mov    -0x4(%ebp),%eax
- 660:	8b 00                	mov    (%eax),%eax
- 662:	8b 40 04             	mov    0x4(%eax),%eax
- 665:	01 c2                	add    %eax,%edx
  667:	8b 45 f8             	mov    -0x8(%ebp),%eax
- 66a:	89 50 04             	mov    %edx,0x4(%eax)
-    bp->s.ptr = p->s.ptr->s.ptr;
+ 66a:	8b 50 04             	mov    0x4(%eax),%edx
  66d:	8b 45 fc             	mov    -0x4(%ebp),%eax
  670:	8b 00                	mov    (%eax),%eax
- 672:	8b 10                	mov    (%eax),%edx
- 674:	8b 45 f8             	mov    -0x8(%ebp),%eax
- 677:	89 10                	mov    %edx,(%eax)
- 679:	eb 0a                	jmp    685 <free+0x98>
+ 672:	8b 40 04             	mov    0x4(%eax),%eax
+ 675:	01 c2                	add    %eax,%edx
+ 677:	8b 45 f8             	mov    -0x8(%ebp),%eax
+ 67a:	89 50 04             	mov    %edx,0x4(%eax)
+    bp->s.ptr = p->s.ptr->s.ptr;
+ 67d:	8b 45 fc             	mov    -0x4(%ebp),%eax
+ 680:	8b 00                	mov    (%eax),%eax
+ 682:	8b 10                	mov    (%eax),%edx
+ 684:	8b 45 f8             	mov    -0x8(%ebp),%eax
+ 687:	89 10                	mov    %edx,(%eax)
+ 689:	eb 0a                	jmp    695 <free+0x98>
   } else
     bp->s.ptr = p->s.ptr;
- 67b:	8b 45 fc             	mov    -0x4(%ebp),%eax
- 67e:	8b 10                	mov    (%eax),%edx
- 680:	8b 45 f8             	mov    -0x8(%ebp),%eax
- 683:	89 10                	mov    %edx,(%eax)
+ 68b:	8b 45 fc             	mov    -0x4(%ebp),%eax
+ 68e:	8b 10                	mov    (%eax),%edx
+ 690:	8b 45 f8             	mov    -0x8(%ebp),%eax
+ 693:	89 10                	mov    %edx,(%eax)
   if(p + p->s.size == bp){
- 685:	8b 45 fc             	mov    -0x4(%ebp),%eax
- 688:	8b 40 04             	mov    0x4(%eax),%eax
- 68b:	8d 14 c5 00 00 00 00 	lea    0x0(,%eax,8),%edx
- 692:	8b 45 fc             	mov    -0x4(%ebp),%eax
- 695:	01 d0                	add    %edx,%eax
- 697:	39 45 f8             	cmp    %eax,-0x8(%ebp)
- 69a:	75 20                	jne    6bc <free+0xcf>
+ 695:	8b 45 fc             	mov    -0x4(%ebp),%eax
+ 698:	8b 40 04             	mov    0x4(%eax),%eax
+ 69b:	8d 14 c5 00 00 00 00 	lea    0x0(,%eax,8),%edx
+ 6a2:	8b 45 fc             	mov    -0x4(%ebp),%eax
+ 6a5:	01 d0                	add    %edx,%eax
+ 6a7:	39 45 f8             	cmp    %eax,-0x8(%ebp)
+ 6aa:	75 20                	jne    6cc <free+0xcf>
     p->s.size += bp->s.size;
- 69c:	8b 45 fc             	mov    -0x4(%ebp),%eax
- 69f:	8b 50 04             	mov    0x4(%eax),%edx
- 6a2:	8b 45 f8             	mov    -0x8(%ebp),%eax
- 6a5:	8b 40 04             	mov    0x4(%eax),%eax
- 6a8:	01 c2                	add    %eax,%edx
- 6aa:	8b 45 fc             	mov    -0x4(%ebp),%eax
- 6ad:	89 50 04             	mov    %edx,0x4(%eax)
+ 6ac:	8b 45 fc             	mov    -0x4(%ebp),%eax
+ 6af:	8b 50 04             	mov    0x4(%eax),%edx
+ 6b2:	8b 45 f8             	mov    -0x8(%ebp),%eax
+ 6b5:	8b 40 04             	mov    0x4(%eax),%eax
+ 6b8:	01 c2                	add    %eax,%edx
+ 6ba:	8b 45 fc             	mov    -0x4(%ebp),%eax
+ 6bd:	89 50 04             	mov    %edx,0x4(%eax)
     p->s.ptr = bp->s.ptr;
- 6b0:	8b 45 f8             	mov    -0x8(%ebp),%eax
- 6b3:	8b 10                	mov    (%eax),%edx
- 6b5:	8b 45 fc             	mov    -0x4(%ebp),%eax
- 6b8:	89 10                	mov    %edx,(%eax)
- 6ba:	eb 08                	jmp    6c4 <free+0xd7>
+ 6c0:	8b 45 f8             	mov    -0x8(%ebp),%eax
+ 6c3:	8b 10                	mov    (%eax),%edx
+ 6c5:	8b 45 fc             	mov    -0x4(%ebp),%eax
+ 6c8:	89 10                	mov    %edx,(%eax)
+ 6ca:	eb 08                	jmp    6d4 <free+0xd7>
   } else
     p->s.ptr = bp;
- 6bc:	8b 45 fc             	mov    -0x4(%ebp),%eax
- 6bf:	8b 55 f8             	mov    -0x8(%ebp),%edx
- 6c2:	89 10                	mov    %edx,(%eax)
+ 6cc:	8b 45 fc             	mov    -0x4(%ebp),%eax
+ 6cf:	8b 55 f8             	mov    -0x8(%ebp),%edx
+ 6d2:	89 10                	mov    %edx,(%eax)
   freep = p;
- 6c4:	8b 45 fc             	mov    -0x4(%ebp),%eax
- 6c7:	a3 b0 0a 00 00       	mov    %eax,0xab0
+ 6d4:	8b 45 fc             	mov    -0x4(%ebp),%eax
+ 6d7:	a3 c0 0a 00 00       	mov    %eax,0xac0
 }
- 6cc:	90                   	nop
- 6cd:	c9                   	leave
- 6ce:	c3                   	ret
+ 6dc:	90                   	nop
+ 6dd:	c9                   	leave
+ 6de:	c3                   	ret
 
-000006cf <morecore>:
+000006df <morecore>:
 
 static Header*
 morecore(uint nu)
 {
- 6cf:	55                   	push   %ebp
- 6d0:	89 e5                	mov    %esp,%ebp
- 6d2:	83 ec 18             	sub    $0x18,%esp
+ 6df:	55                   	push   %ebp
+ 6e0:	89 e5                	mov    %esp,%ebp
+ 6e2:	83 ec 18             	sub    $0x18,%esp
   char *p;
   Header *hp;
 
   if(nu < 4096)
- 6d5:	81 7d 08 ff 0f 00 00 	cmpl   $0xfff,0x8(%ebp)
- 6dc:	77 07                	ja     6e5 <morecore+0x16>
+ 6e5:	81 7d 08 ff 0f 00 00 	cmpl   $0xfff,0x8(%ebp)
+ 6ec:	77 07                	ja     6f5 <morecore+0x16>
     nu = 4096;
- 6de:	c7 45 08 00 10 00 00 	movl   $0x1000,0x8(%ebp)
+ 6ee:	c7 45 08 00 10 00 00 	movl   $0x1000,0x8(%ebp)
   p = sbrk(nu * sizeof(Header));
- 6e5:	8b 45 08             	mov    0x8(%ebp),%eax
- 6e8:	c1 e0 03             	shl    $0x3,%eax
- 6eb:	83 ec 0c             	sub    $0xc,%esp
- 6ee:	50                   	push   %eax
- 6ef:	e8 7b fc ff ff       	call   36f <sbrk>
- 6f4:	83 c4 10             	add    $0x10,%esp
- 6f7:	89 45 f4             	mov    %eax,-0xc(%ebp)
+ 6f5:	8b 45 08             	mov    0x8(%ebp),%eax
+ 6f8:	c1 e0 03             	shl    $0x3,%eax
+ 6fb:	83 ec 0c             	sub    $0xc,%esp
+ 6fe:	50                   	push   %eax
+ 6ff:	e8 6b fc ff ff       	call   36f <sbrk>
+ 704:	83 c4 10             	add    $0x10,%esp
+ 707:	89 45 f4             	mov    %eax,-0xc(%ebp)
   if(p == (char*)-1)
- 6fa:	83 7d f4 ff          	cmpl   $0xffffffff,-0xc(%ebp)
- 6fe:	75 07                	jne    707 <morecore+0x38>
+ 70a:	83 7d f4 ff          	cmpl   $0xffffffff,-0xc(%ebp)
+ 70e:	75 07                	jne    717 <morecore+0x38>
     return 0;
- 700:	b8 00 00 00 00       	mov    $0x0,%eax
- 705:	eb 26                	jmp    72d <morecore+0x5e>
+ 710:	b8 00 00 00 00       	mov    $0x0,%eax
+ 715:	eb 26                	jmp    73d <morecore+0x5e>
   hp = (Header*)p;
- 707:	8b 45 f4             	mov    -0xc(%ebp),%eax
- 70a:	89 45 f0             	mov    %eax,-0x10(%ebp)
+ 717:	8b 45 f4             	mov    -0xc(%ebp),%eax
+ 71a:	89 45 f0             	mov    %eax,-0x10(%ebp)
   hp->s.size = nu;
- 70d:	8b 45 f0             	mov    -0x10(%ebp),%eax
- 710:	8b 55 08             	mov    0x8(%ebp),%edx
- 713:	89 50 04             	mov    %edx,0x4(%eax)
+ 71d:	8b 45 f0             	mov    -0x10(%ebp),%eax
+ 720:	8b 55 08             	mov    0x8(%ebp),%edx
+ 723:	89 50 04             	mov    %edx,0x4(%eax)
   free((void*)(hp + 1));
- 716:	8b 45 f0             	mov    -0x10(%ebp),%eax
- 719:	83 c0 08             	add    $0x8,%eax
- 71c:	83 ec 0c             	sub    $0xc,%esp
- 71f:	50                   	push   %eax
- 720:	e8 c8 fe ff ff       	call   5ed <free>
- 725:	83 c4 10             	add    $0x10,%esp
+ 726:	8b 45 f0             	mov    -0x10(%ebp),%eax
+ 729:	83 c0 08             	add    $0x8,%eax
+ 72c:	83 ec 0c             	sub    $0xc,%esp
+ 72f:	50                   	push   %eax
+ 730:	e8 c8 fe ff ff       	call   5fd <free>
+ 735:	83 c4 10             	add    $0x10,%esp
   return freep;
- 728:	a1 b0 0a 00 00       	mov    0xab0,%eax
+ 738:	a1 c0 0a 00 00       	mov    0xac0,%eax
 }
- 72d:	c9                   	leave
- 72e:	c3                   	ret
+ 73d:	c9                   	leave
+ 73e:	c3                   	ret
 
-0000072f <malloc>:
+0000073f <malloc>:
 
 void*
 malloc(uint nbytes)
 {
- 72f:	55                   	push   %ebp
- 730:	89 e5                	mov    %esp,%ebp
- 732:	83 ec 18             	sub    $0x18,%esp
+ 73f:	55                   	push   %ebp
+ 740:	89 e5                	mov    %esp,%ebp
+ 742:	83 ec 18             	sub    $0x18,%esp
   Header *p, *prevp;
   uint nunits;
 
   nunits = (nbytes + sizeof(Header) - 1)/sizeof(Header) + 1;
- 735:	8b 45 08             	mov    0x8(%ebp),%eax
- 738:	83 c0 07             	add    $0x7,%eax
- 73b:	c1 e8 03             	shr    $0x3,%eax
- 73e:	83 c0 01             	add    $0x1,%eax
- 741:	89 45 ec             	mov    %eax,-0x14(%ebp)
+ 745:	8b 45 08             	mov    0x8(%ebp),%eax
+ 748:	83 c0 07             	add    $0x7,%eax
+ 74b:	c1 e8 03             	shr    $0x3,%eax
+ 74e:	83 c0 01             	add    $0x1,%eax
+ 751:	89 45 ec             	mov    %eax,-0x14(%ebp)
   if((prevp = freep) == 0){
- 744:	a1 b0 0a 00 00       	mov    0xab0,%eax
- 749:	89 45 f0             	mov    %eax,-0x10(%ebp)
- 74c:	83 7d f0 00          	cmpl   $0x0,-0x10(%ebp)
- 750:	75 23                	jne    775 <malloc+0x46>
+ 754:	a1 c0 0a 00 00       	mov    0xac0,%eax
+ 759:	89 45 f0             	mov    %eax,-0x10(%ebp)
+ 75c:	83 7d f0 00          	cmpl   $0x0,-0x10(%ebp)
+ 760:	75 23                	jne    785 <malloc+0x46>
     base.s.ptr = freep = prevp = &base;
- 752:	c7 45 f0 a8 0a 00 00 	movl   $0xaa8,-0x10(%ebp)
- 759:	8b 45 f0             	mov    -0x10(%ebp),%eax
- 75c:	a3 b0 0a 00 00       	mov    %eax,0xab0
- 761:	a1 b0 0a 00 00       	mov    0xab0,%eax
- 766:	a3 a8 0a 00 00       	mov    %eax,0xaa8
+ 762:	c7 45 f0 b8 0a 00 00 	movl   $0xab8,-0x10(%ebp)
+ 769:	8b 45 f0             	mov    -0x10(%ebp),%eax
+ 76c:	a3 c0 0a 00 00       	mov    %eax,0xac0
+ 771:	a1 c0 0a 00 00       	mov    0xac0,%eax
+ 776:	a3 b8 0a 00 00       	mov    %eax,0xab8
     base.s.size = 0;
- 76b:	c7 05 ac 0a 00 00 00 	movl   $0x0,0xaac
- 772:	00 00 00 
+ 77b:	c7 05 bc 0a 00 00 00 	movl   $0x0,0xabc
+ 782:	00 00 00 
   }
   for(p = prevp->s.ptr; ; prevp = p, p = p->s.ptr){
- 775:	8b 45 f0             	mov    -0x10(%ebp),%eax
- 778:	8b 00                	mov    (%eax),%eax
- 77a:	89 45 f4             	mov    %eax,-0xc(%ebp)
+ 785:	8b 45 f0             	mov    -0x10(%ebp),%eax
+ 788:	8b 00                	mov    (%eax),%eax
+ 78a:	89 45 f4             	mov    %eax,-0xc(%ebp)
     if(p->s.size >= nunits){
- 77d:	8b 45 f4             	mov    -0xc(%ebp),%eax
- 780:	8b 40 04             	mov    0x4(%eax),%eax
- 783:	3b 45 ec             	cmp    -0x14(%ebp),%eax
- 786:	72 4d                	jb     7d5 <malloc+0xa6>
+ 78d:	8b 45 f4             	mov    -0xc(%ebp),%eax
+ 790:	8b 40 04             	mov    0x4(%eax),%eax
+ 793:	3b 45 ec             	cmp    -0x14(%ebp),%eax
+ 796:	72 4d                	jb     7e5 <malloc+0xa6>
       if(p->s.size == nunits)
- 788:	8b 45 f4             	mov    -0xc(%ebp),%eax
- 78b:	8b 40 04             	mov    0x4(%eax),%eax
- 78e:	39 45 ec             	cmp    %eax,-0x14(%ebp)
- 791:	75 0c                	jne    79f <malloc+0x70>
+ 798:	8b 45 f4             	mov    -0xc(%ebp),%eax
+ 79b:	8b 40 04             	mov    0x4(%eax),%eax
+ 79e:	39 45 ec             	cmp    %eax,-0x14(%ebp)
+ 7a1:	75 0c                	jne    7af <malloc+0x70>
         prevp->s.ptr = p->s.ptr;
- 793:	8b 45 f4             	mov    -0xc(%ebp),%eax
- 796:	8b 10                	mov    (%eax),%edx
- 798:	8b 45 f0             	mov    -0x10(%ebp),%eax
- 79b:	89 10                	mov    %edx,(%eax)
- 79d:	eb 26                	jmp    7c5 <malloc+0x96>
+ 7a3:	8b 45 f4             	mov    -0xc(%ebp),%eax
+ 7a6:	8b 10                	mov    (%eax),%edx
+ 7a8:	8b 45 f0             	mov    -0x10(%ebp),%eax
+ 7ab:	89 10                	mov    %edx,(%eax)
+ 7ad:	eb 26                	jmp    7d5 <malloc+0x96>
       else {
         p->s.size -= nunits;
- 79f:	8b 45 f4             	mov    -0xc(%ebp),%eax
- 7a2:	8b 40 04             	mov    0x4(%eax),%eax
- 7a5:	2b 45 ec             	sub    -0x14(%ebp),%eax
- 7a8:	89 c2                	mov    %eax,%edx
- 7aa:	8b 45 f4             	mov    -0xc(%ebp),%eax
- 7ad:	89 50 04             	mov    %edx,0x4(%eax)
+ 7af:	8b 45 f4             	mov    -0xc(%ebp),%eax
+ 7b2:	8b 40 04             	mov    0x4(%eax),%eax
+ 7b5:	2b 45 ec             	sub    -0x14(%ebp),%eax
+ 7b8:	89 c2                	mov    %eax,%edx
+ 7ba:	8b 45 f4             	mov    -0xc(%ebp),%eax
+ 7bd:	89 50 04             	mov    %edx,0x4(%eax)
         p += p->s.size;
- 7b0:	8b 45 f4             	mov    -0xc(%ebp),%eax
- 7b3:	8b 40 04             	mov    0x4(%eax),%eax
- 7b6:	c1 e0 03             	shl    $0x3,%eax
- 7b9:	01 45 f4             	add    %eax,-0xc(%ebp)
+ 7c0:	8b 45 f4             	mov    -0xc(%ebp),%eax
+ 7c3:	8b 40 04             	mov    0x4(%eax),%eax
+ 7c6:	c1 e0 03             	shl    $0x3,%eax
+ 7c9:	01 45 f4             	add    %eax,-0xc(%ebp)
         p->s.size = nunits;
- 7bc:	8b 45 f4             	mov    -0xc(%ebp),%eax
- 7bf:	8b 55 ec             	mov    -0x14(%ebp),%edx
- 7c2:	89 50 04             	mov    %edx,0x4(%eax)
+ 7cc:	8b 45 f4             	mov    -0xc(%ebp),%eax
+ 7cf:	8b 55 ec             	mov    -0x14(%ebp),%edx
+ 7d2:	89 50 04             	mov    %edx,0x4(%eax)
       }
       freep = prevp;
- 7c5:	8b 45 f0             	mov    -0x10(%ebp),%eax
- 7c8:	a3 b0 0a 00 00       	mov    %eax,0xab0
+ 7d5:	8b 45 f0             	mov    -0x10(%ebp),%eax
+ 7d8:	a3 c0 0a 00 00       	mov    %eax,0xac0
       return (void*)(p + 1);
- 7cd:	8b 45 f4             	mov    -0xc(%ebp),%eax
- 7d0:	83 c0 08             	add    $0x8,%eax
- 7d3:	eb 3b                	jmp    810 <malloc+0xe1>
+ 7dd:	8b 45 f4             	mov    -0xc(%ebp),%eax
+ 7e0:	83 c0 08             	add    $0x8,%eax
+ 7e3:	eb 3b                	jmp    820 <malloc+0xe1>
     }
     if(p == freep)
- 7d5:	a1 b0 0a 00 00       	mov    0xab0,%eax
- 7da:	39 45 f4             	cmp    %eax,-0xc(%ebp)
- 7dd:	75 1e                	jne    7fd <malloc+0xce>
+ 7e5:	a1 c0 0a 00 00       	mov    0xac0,%eax
+ 7ea:	39 45 f4             	cmp    %eax,-0xc(%ebp)
+ 7ed:	75 1e                	jne    80d <malloc+0xce>
       if((p = morecore(nunits)) == 0)
- 7df:	83 ec 0c             	sub    $0xc,%esp
- 7e2:	ff 75 ec             	push   -0x14(%ebp)
- 7e5:	e8 e5 fe ff ff       	call   6cf <morecore>
- 7ea:	83 c4 10             	add    $0x10,%esp
- 7ed:	89 45 f4             	mov    %eax,-0xc(%ebp)
- 7f0:	83 7d f4 00          	cmpl   $0x0,-0xc(%ebp)
- 7f4:	75 07                	jne    7fd <malloc+0xce>
+ 7ef:	83 ec 0c             	sub    $0xc,%esp
+ 7f2:	ff 75 ec             	push   -0x14(%ebp)
+ 7f5:	e8 e5 fe ff ff       	call   6df <morecore>
+ 7fa:	83 c4 10             	add    $0x10,%esp
+ 7fd:	89 45 f4             	mov    %eax,-0xc(%ebp)
+ 800:	83 7d f4 00          	cmpl   $0x0,-0xc(%ebp)
+ 804:	75 07                	jne    80d <malloc+0xce>
         return 0;
- 7f6:	b8 00 00 00 00       	mov    $0x0,%eax
- 7fb:	eb 13                	jmp    810 <malloc+0xe1>
+ 806:	b8 00 00 00 00       	mov    $0x0,%eax
+ 80b:	eb 13                	jmp    820 <malloc+0xe1>
   for(p = prevp->s.ptr; ; prevp = p, p = p->s.ptr){
- 7fd:	8b 45 f4             	mov    -0xc(%ebp),%eax
- 800:	89 45 f0             	mov    %eax,-0x10(%ebp)
- 803:	8b 45 f4             	mov    -0xc(%ebp),%eax
- 806:	8b 00                	mov    (%eax),%eax
- 808:	89 45 f4             	mov    %eax,-0xc(%ebp)
+ 80d:	8b 45 f4             	mov    -0xc(%ebp),%eax
+ 810:	89 45 f0             	mov    %eax,-0x10(%ebp)
+ 813:	8b 45 f4             	mov    -0xc(%ebp),%eax
+ 816:	8b 00                	mov    (%eax),%eax
+ 818:	89 45 f4             	mov    %eax,-0xc(%ebp)
     if(p->s.size >= nunits){
- 80b:	e9 6d ff ff ff       	jmp    77d <malloc+0x4e>
+ 81b:	e9 6d ff ff ff       	jmp    78d <malloc+0x4e>
   }
 }
- 810:	c9                   	leave
- 811:	c3                   	ret
+ 820:	c9                   	leave
+ 821:	c3                   	ret

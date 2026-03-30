@@ -23,6 +23,8 @@ int getpid(void);
 char* sbrk(int);
 int sleep(int);
 int uptime(void);
+void exit2(int status);
+int wait2(int *status);
 
 // ulib.c
 int stat(char*, struct stat*);

@@ -37,7 +37,7 @@ OBJS = \
 	ipv4.o\
 	icmp.o\
 	tcp.o\
-	http.o\
+	http.o
 # Cross-compiling (e.g., on Mac OS X)
 # TOOLPREFIX = i386-jos-elf
 
@@ -189,14 +189,17 @@ UPROGS=\
 	_usertests\
 	_wc\
 	_zombie\
-	_hello
+	_hello\
+	_student_id\
+	_test_wait
+
 
 fs.img: mkfs README $(UPROGS)
 	./mkfs fs.img README $(UPROGS)
 
 -include *.d
 
-clean: 
+clean:
 	rm -f *.tex *.dvi *.idx *.aux *.log *.ind *.ilg \
 	*.o *.d *.asm *.sym vectors.S bootblock entryother \
 	initcode initcode.out kernel xv6.img fs.img kernelmemfs mkfs \
