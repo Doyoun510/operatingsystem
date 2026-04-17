@@ -141,7 +141,7 @@ iderw(struct buf *b)
 {
   struct buf **pp;
 #if IDE_DEBUG
-  cprintf("b->dev: %x havedisk1: %x\n",b->dev,havedisk1);
+  //cprintf("b->dev: %x havedisk1: %x\n",b->dev,havedisk1);
 #endif
   if(!holdingsleep(&b->lock))
     panic("iderw: buf not locked");

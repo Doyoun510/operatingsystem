@@ -194,6 +194,7 @@ UPROGS=\
 	_wc\
 	_zombie\
 	_uthread1\
+	_student_id\
 
 fs.img: mkfs README $(UPROGS)
 	./mkfs fs.img README $(UPROGS)
