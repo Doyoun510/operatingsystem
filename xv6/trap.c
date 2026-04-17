@@ -55,6 +55,12 @@ trap(struct trapframe *tf)
       wakeup(&ticks);
       release(&tickslock);
     }
+
+    if(myproc() && (tf->cs & 3) == DPL_USER && myproc()->scheduler != 0 && myproc()->is_scheduling == 0){
+    myproc()->is_scheduling = 1; // 스케줄러 진입 표시
+    tf->eip = myproc()->scheduler;
+}
+
     lapiceoi();
     break;
   case T_IRQ0 + IRQ_IDE:

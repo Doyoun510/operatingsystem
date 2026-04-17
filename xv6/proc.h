@@ -49,6 +49,8 @@ struct proc {
   struct file *ofile[NOFILE];  // Open files
   struct inode *cwd;           // Current directory
   char name[16];               // Process name (debugging)
-  int xstate;		       // 추가) exit statue 저장을 위해
+  int xstate;		         // 추가) exit statue 저장을 위해
+  uint scheduler;       //  
+  int is_scheduling; // 0이면 일반 모드, 1이면 스케줄러 실행 중
 };
 

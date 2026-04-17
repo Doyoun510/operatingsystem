@@ -112,3 +112,13 @@ sys_wait2(void)
   
   return wait2(status);
 }
+
+int
+sys_uthread_init(void)
+{
+  int addr;
+  if(argint(0, &addr) < 0) // 사용자로부터 주소 인자를 받아옴
+    return -1;
+  myproc()->scheduler = addr; // 현재 프로세스 구조체에 저장
+  return 0;
+}
