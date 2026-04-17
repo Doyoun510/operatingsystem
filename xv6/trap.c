@@ -55,6 +55,12 @@ trap(struct trapframe *tf)
       wakeup(&ticks);
       release(&tickslock);
     }
+
+    // 현재 프로세스가 존재하고, 스케줄러가 등록되어 있으며, 10 ticks 마다 실행
+    if(myproc() && myproc()->scheduler != 0 && ticks % 10 == 0) {
+        myproc()->tf->eip = myproc()->scheduler;
+    }
+
     lapiceoi();
     break;
   case T_IRQ0 + IRQ_IDE:

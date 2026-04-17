@@ -89,3 +89,19 @@ sys_uptime(void)
   release(&tickslock);
   return xticks;
 }
+
+// uthread_init
+int
+sys_uthread_init(void) {
+  struct proc *p;
+  int func_addr;
+
+  if(argint(0, &func_addr) < 0)
+    return -1;
+
+  p = myproc();
+  if (p->scheduler == 0)
+    p->scheduler = func_addr;
+
+  return 0;
+}

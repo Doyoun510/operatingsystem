@@ -538,3 +538,11 @@ procdump(void)
     cprintf("\n");
   }
 }
+
+
+// uthread_init
+int
+uthread_init(int addr)
+{
+  return 0;
+}
