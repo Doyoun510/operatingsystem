@@ -26,6 +26,7 @@ int uptime(void);
 void exit2(int status);
 int wait2(int *status);
 int uthread_init(int);
+int uthread_reset(void);
 
 // ulib.c
 int stat(char*, struct stat*);

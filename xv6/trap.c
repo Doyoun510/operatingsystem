@@ -57,8 +57,12 @@ trap(struct trapframe *tf)
     }
 
     if(myproc() && (tf->cs & 3) == DPL_USER && myproc()->scheduler != 0 && myproc()->is_scheduling == 0){
-    myproc()->is_scheduling = 1; // 스케줄러 진입 표시
-    tf->eip = myproc()->scheduler;
+      myproc()->is_scheduling = 1; // 스케줄러 진입 표시
+
+      tf->esp -= 4; 
+      *((uint*)(tf->esp)) = tf->eip;
+
+      tf->eip = myproc()->scheduler;
 }
 
     lapiceoi();

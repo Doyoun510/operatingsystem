@@ -113,12 +113,23 @@ sys_wait2(void)
   return wait2(status);
 }
 
+// sysproc.c
 int
 sys_uthread_init(void)
 {
   int addr;
-  if(argint(0, &addr) < 0) // 사용자로부터 주소 인자를 받아옴
+  if(argint(0, &addr) < 0) // 유저가 보낸 주소값을 읽어옴
     return -1;
-  myproc()->scheduler = addr; // 현재 프로세스 구조체에 저장
+
+  myproc()->scheduler = (uint)addr; // proc 구조체에 저장
+  myproc()->is_scheduling = 0;    // 플래그 초기화
+  return 0;
+}
+
+// sysproc.c
+int
+sys_uthread_reset(void)
+{
+  myproc()->is_scheduling = 0; // 플래그를 다시 0으로 초기화
   return 0;
 }

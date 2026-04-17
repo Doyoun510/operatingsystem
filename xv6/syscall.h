@@ -23,3 +23,4 @@
 #define SYS_exit2  22
 #define SYS_wait2  23
 #define SYS_uthread_init 24
+#define SYS_uthread_reset 25

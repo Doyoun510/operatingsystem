@@ -93,6 +93,9 @@ found:
   p->state = EMBRYO;
   p->pid = nextpid++;
 
+  p->scheduler = 0;
+  p->is_scheduling = 0;
+
   release(&ptable.lock);
 
 

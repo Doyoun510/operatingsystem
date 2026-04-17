@@ -48,11 +48,19 @@ thread_schedule(void)
     }
   }
 
-  // 3. 스위칭 수행
-  if (next_thread && next_thread != current_thread) {
-    next_thread->state = RUNNING;
-    thread_switch();
-  } else if (!next_thread) {
+  // 3. 스위칭 수행 및 플래그 리셋
+  if (next_thread) {
+    // 커널의 is_scheduling 플래그를 0으로 리셋
+    // 다음 스레드가 현재와 같더라도, 일단 스케줄러가 호출되었다면 
+    // 다음 타이머 인터럽트를 받기 위해 반드시 리셋해야 합니다.
+    uthread_reset(); 
+
+    if (next_thread != current_thread) {
+      next_thread->state = RUNNING;
+      // thread_switch()는 어셈블리에서 current_thread와 next_thread를 사용
+      thread_switch();
+    }
+  } else {
     printf(2, "thread_schedule: no runnable threads\n");
     exit();
   }
@@ -72,9 +80,9 @@ thread_create(void (*func)())
 
   // 스택 초기화 로직
   t->sp = (uint)t->stack + STACK_SIZE; // 스택 꼭대기
-  t->sp -= 32;                         // pushal 자리를 비움
-  t->sp -= 4;                          // 리턴 주소 자리
-  *(uint*)(t->sp) = (uint)func;        // 실행할 함수 주소를 넣음
+  t->sp -= 4;                          // 1. 리턴 주소 자리 마련 (ret가 꺼내갈 자리)
+  *(uint*)(t->sp) = (uint)func;        // 2. 실행할 함수(mythread) 주소를 넣음
+  t->sp -= 32;                         // 3. pushal 자리를 비움 (popal이 먹고 버릴 32바이트 공간)
   
   t->state = RUNNABLE;
   return 0;
